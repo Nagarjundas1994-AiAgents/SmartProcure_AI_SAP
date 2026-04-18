@@ -1,0 +1,49 @@
+{
+  "requires": {
+    "db": {
+      "model": ["db", "srv"]
+    }
+  },
+  
+  "features": {
+    "fetch_csrf": true
+  },
+
+  "server": {
+    "middlewares": {
+      "customAuth": { "impl": "./srv/middleware/auth.ts" },
+      "customError": { "impl": "./srv/middleware/error-handler.ts" }
+    }
+  },
+
+  "[development]": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "url": "sqlite.db"
+        }
+      },
+      "auth": {
+        "kind": "mocked"
+      }
+    },
+    "data": {
+      "mock": true
+    }
+  },
+
+  "[production]": {
+    "requires": {
+      "db": {
+        "kind": "hana"
+      },
+      "auth": {
+        "kind": "xsuaa"
+      }
+    },
+    "data": {
+      "mock": false
+    }
+  }
+}
