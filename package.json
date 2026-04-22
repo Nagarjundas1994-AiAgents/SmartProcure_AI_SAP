@@ -20,7 +20,10 @@
     "@sap/cds-dk": "^9",
     "@types/node": "^25.6.0",
     "ts-node": "^10.9.2",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "@cap-js/cds-types": "^0.16.0",
+    "tsx": "^4",
+    "@cap-js/cds-typer": ">=0.1"
   },
   "scripts": {
     "start": "cds-serve"
@@ -38,5 +41,8 @@
         "kind": "hana"
       }
     }
+  },
+  "imports": {
+    "#cds-models/*": "./@cds-models/*/index.js"
   }
 }
